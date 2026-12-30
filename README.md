@@ -20,7 +20,7 @@ This project analyzes monthly Battery Electric Vehicle (BEV) and Plug-in Hybrid 
 
 ## Latest Historical Snapshot
 
-August 2026:
+**August 2026**
 
 | Measure | Count |
 |---|---:|
@@ -35,44 +35,84 @@ BEVs represented approximately 80.65% of the total and PHEVs 19.35%.
 - Python
 - Jupyter Notebook
 - Pandas and NumPy
-- Matplotlib and forecasting / machine learning libraries
+- Matplotlib
+- Scikit-learn and Statsmodels
 - MySQL
-- Excel
 - Power BI
 
 ## Project Structure
 
-The project workspace is organized into the following areas:
-
 ```text
 Electric Vehicle Market & Registration Analytics/
+│
 ├── Datasets/
+│   ├── raw_dataset/
+│   └── cleaned_dataset/
+│
 ├── Documentation/
 │   ├── Phase_1_Data_Cleaning_Documentation.md
 │   ├── Project_Overview.md
 │   ├── Data_Analysis_Findings.md
 │   ├── Forecasting_Results.md
 │   └── Final_Recommendations.md
-├── Excel/
+│
 ├── Machine learning/
 │   ├── 01_Business_Understanding.md
-│   ├── 02_Data_Extraction/
+│   ├── 02_MYSQL_Data_Extraction.ipynb
 │   ├── 03_EV_Exploratory_Data_Analysis.ipynb
 │   ├── 04_Data_Preparation.ipynb
 │   ├── 05_Baseline_Forecasting.ipynb
-│   └── 06_ML_Forecasting.ipynb
+│   ├── 06_ML_Forecasting.ipynb
+│   └── ev_history_extracted.csv
+│
 ├── MySQL/
+│
 ├── PowerBI/
-└── Python/
+│   └── Electric_Vehicle_Market_and_Registration_Analytics.pbix
+│
+├── Python/
+│   └── EV_Data_Cleaning_and_validations.ipynb
+│
+├── Screenshots/
+│   ├── Executive_Dashboard.webp
+│   ├── EV_Market_Trend.webp
+│   ├── Geography.webp
+│   ├── Manufacturer_Model.webp
+│   └── Vehicle_Eligibility.webp
+│
+├── .gitignore
+├── LICENSE
+└── README.md
 ```
 
-Adjust the tree if your actual local folder names or contents differ before publishing.
+## Power BI Dashboard Preview
+
+The interactive Power BI dashboard contains five analytical pages.
+
+### 1. Executive Overview
+
+![Executive Dashboard](Screenshots/Executive_Dashboard.webp)
+
+### 2. EV Market Trends
+
+![EV Market Trends](Screenshots/EV_Market_Trend.webp)
+
+### 3. Geographic Analysis
+
+![Geography Dashboard](Screenshots/Geography.webp)
+
+### 4. Manufacturer and Model Analysis
+
+![Manufacturer and Model Dashboard](Screenshots/Manufacturer_Model.webp)
+
+### 5. Vehicle and Eligibility Analysis
+
+![Vehicle Eligibility Dashboard](Screenshots/Vehicle_Eligibility.webp)
 
 ## Forecasting Approach
 
 The project evaluates:
 
-- Naïve and Seasonal Naïve baselines
 - Drift
 - Holt Linear Trend
 - Holt Damped Trend
@@ -82,13 +122,13 @@ The project evaluates:
 
 BEV and PHEV are forecast separately. Total EV is derived as the sum of their forecasts.
 
-### Validation
+### Validation Strategy
 
-- Statistical model training period: January 2017–August 2025.
-- ML supervised training period: January 2018–August 2025, after lag-feature construction.
+- Statistical model training: January 2017–August 2025.
+- ML supervised training: January 2018–August 2025, after lag-feature construction.
 - Final holdout: September 2025–August 2026.
 - Rolling-origin validation: six historical origins, 12-month horizons, 6-month steps.
-- Metrics: MAE, RMSE, and MAPE.
+- Evaluation metrics: MAE, RMSE, and MAPE.
 
 The rolling-origin windows overlap; their errors should not be treated as independent observations.
 
@@ -102,7 +142,7 @@ Drift was selected because it achieved the best final holdout results across all
 | PHEV | 824.00 | 1,025.87 | 1.43% |
 | Total EV | 5,459.47 | 5,620.00 | 1.89% |
 
-The tested machine learning models did not outperform Drift. This is an important finding: model complexity alone does not guarantee better forecasting accuracy.
+The tested machine learning models did not outperform Drift. Model complexity alone does not guarantee better forecasting accuracy.
 
 ## Future Projections
 
@@ -117,7 +157,7 @@ These are model projections, not observed future registrations or guaranteed out
 
 ## Uncertainty and Limitations
 
-Historical rolling-origin errors were used to create empirical lower, median, and upper scenarios by horizon. These are not calibrated prediction intervals. Each horizon has only six historical error observations, and the rolling windows overlap.
+Historical rolling-origin errors were used to create empirical lower, median, and upper scenarios by horizon. These are not calibrated prediction intervals.
 
 Other limitations:
 
